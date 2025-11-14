@@ -1,9 +1,23 @@
-export const Navbar = () => {
-  // TODO: Obtener datos del usuario desde /api/profile
+// TODO: Obtener datos del usuario desde /api/profile
   // TODO: Implementar función handleLogout con POST a /api/logout usando credentials: 'include'
   // TODO: Después del logout exitoso, redireccionar a /login
   // TODO: Manejar errores apropiadamente
 
+export const Navbar = ({ onLogout }) => {
+  const handleLogoutClick = async () => {
+    try {
+      await fetch("http://localhost:3000/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (error) {
+      console.error("Error al cerrar sesión en el backend:", error);
+    } finally {
+      onLogout();
+ 
+    }
+  };
+  
   const userName = "Usuario"; // TODO: Reemplazar con el nombre real del usuario obtenido de /api/profile
 
   return (
@@ -13,12 +27,12 @@ export const Navbar = () => {
 
         <div className="hidden md:flex items-center space-x-6">
           <span className="text-gray-300">
-            Bienvenido,{" "}
+            Bienvenido,{""}
             <span className="font-semibold text-white">{userName}</span>
           </span>
 
           <button
-            onClick={() => {
+            onClick={(handleLogoutClick) => {
               // TODO: Implementar handleLogout aquí
             }}
             className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition-colors font-medium"
